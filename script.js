@@ -29,9 +29,3 @@ $("profileForm").addEventListener("submit",e=>{e.preventDefault();state.profile=
 $("reset").addEventListener("click",()=>{if(confirm("Alle StudySpace-Demo-Daten auf diesem Gerät löschen?")){localStorage.removeItem(KEY);state={profile:{name:"",style:"Eine Mischung aus allem"},exams:[]};render();$("profileDialog").showModal()}});
 $("date").min=new Date().toISOString().slice(0,10);
 render();if(!state.profile.name)$("profileDialog").showModal();
-
-// Darstellung: Auswahl auf diesem Gerät merken
-const THEME_KEY="studyspace_theme_v1";
-function applyTheme(theme){document.documentElement.dataset.theme=theme;const dark=theme==="dark";const btn=$("themeBtn");if(btn){btn.innerHTML=dark?'☀ <span>Light Mode</span>':'☾ <span>Dark Mode</span>';btn.setAttribute("aria-label",dark?"Light Mode einschalten":"Dark Mode einschalten");btn.title=dark?"Zum hellen Design wechseln":"Zum dunklen Design wechseln";}document.querySelector('meta[name="theme-color"]')?.setAttribute("content",dark?"#111827":"#f7f8fc");}
-let currentTheme=localStorage.getItem(THEME_KEY);if(currentTheme!=="dark"&&currentTheme!=="light")currentTheme="light";applyTheme(currentTheme);
-$("themeBtn").addEventListener("click",()=>{currentTheme=currentTheme==="dark"?"light":"dark";localStorage.setItem(THEME_KEY,currentTheme);applyTheme(currentTheme);});
